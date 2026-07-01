@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expensive v2.3 — Minecraft Hacked Client</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,800;14..32,900&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== СБРОС И ОСНОВА ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #08080e;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background-image:
+                radial-gradient(ellipse at 20% 30%, #1a0a1f 0%, #08080e 70%),
+                radial-gradient(ellipse at 80% 70%, #0a1a2a 0%, transparent 60%);
+            background-attachment: fixed;
+            transition: background 0.4s ease;
+        }
+
+        /* ===== КОНТЕЙНЕР С ГЛАССМОРФИЗМОМ ===== */
+        .glass {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(12, 12, 24, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 48px;
+            padding: 44px 48px 36px;
+            border: 1px solid rgba(255, 42, 109, 0.12);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 60px rgba(255, 42, 109, 0.05);
+            animation: floatIn 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        /* Стилизация скролла */
+        .glass::-webkit-scrollbar {
+            width: 6px;
+        }
+        .glass::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.02);
+            border-radius: 10px;
+        }
+        .glass::-webkit-scrollbar-thumb {
+            background: rgba(255, 42, 109, 0.3);
+            border-radius: 10px;
+        }
+        .glass::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 42, 109, 0.6);
+        }
+
+        /* Анимированный блик на фоне */
+        .glass::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(255, 42, 109, 0.04), transparent 60%);
+            animation: shimmer 16s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes shimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes floatIn {
+            0% { opacity: 0; transform: translateY(30px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* ===== ГЛАВНОЕ ПРЕДУПРЕЖДЕНИЕ ===== */
+        .warning-banner {
+            background: rgba(255, 0, 0, 0.08);
+            border: 2px solid rgba(255, 0, 0, 0.25);
+            border-radius: 20px;
+            padding: 22px 28px;
+            margin-bottom: 28px;
+            text-align: center;
+            backdrop-filter: blur(4px);
+            animation: warningPulse 2s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+            transition: border-color 0.4s, background 0.4s;
+        }
+
+        .warning-banner h1 {
+            font-size: clamp(24px, 5vw, 48px);
+            font-weight: 900;
+            color: #ff2a6d;
+            text-shadow: 0 0 30px rgba(255, 42, 109, 0.3);
+            letter-spacing: 1px;
+            line-height: 1.3;
+            transition: color 0.3s;
+        }
+
+        .warning-banner h1 .highlight {
+            color: #ff6b9d;
+            text-shadow: 0 0 40px rgba(255, 42, 109, 0.5);
+        }
+
+        .warning-banner .sub-warning {
+            font-size: clamp(14px, 2vw, 20px);
+            color: #ffaa88;
+            margin-top: 8px;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        @keyframes warningPulse {
+            0%, 100% { border-color: rgba(255, 0, 0, 0.25); box-shadow: 0 0 30px rgba(255, 0, 0, 0.05); }
+            50% { border-color: rgba(255, 0, 0, 0.5); box-shadow: 0 0 60px rgba(255, 0, 0, 0.1); }
+        }
+
+        /* ===== ХЕДЕР ===== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            font-size: 42px;
+            filter: drop-shadow(0 0 20px rgba(255, 42, 109, 0.5));
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(255, 42, 109, 0.4)); }
+            50% { filter: drop-shadow(0 0 45px rgba(255, 42, 109, 0.8)); }
+        }
+
+        .logo-text {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #ff2a6d, #ff6b9d, #05d9e8);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradShift 4s ease-in-out infinite;
+        }
+
+        @keyframes gradShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .version-badge {
+            background: rgba(255, 42, 109, 0.12);
+            padding: 6px 22px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #ff6b9d;
+            border: 1px solid rgba(255, 42, 109, 0.25);
+            backdrop-filter: blur(4px);
+            animation: borderPulse 3s ease-in-out infinite;
+            transition: background 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        @keyframes borderPulse {
+            0%, 100% { border-color: rgba(255, 42, 109, 0.25); }
+            50% { border-color: rgba(255, 42, 109, 0.7); }
+        }
+
+        .subhead {
+            font-size: 15px;
+            color: #99aabb;
+            margin-bottom: 28px;
+            padding-left: 16px;
+            border-left: 3px solid #ff2a6d;
+            animation: fadeSlide 1s 0.3s both;
+            transition: color 0.3s, border-color 0.3s;
+        }
+
+        @keyframes fadeSlide {
+            0% { opacity: 0; transform: translateX(-10px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ===== ПАНЕЛЬ УПРАВЛЕНИЯ ТЕМОЙ ===== */
+        .theme-panel {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            padding: 10px 16px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 30px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.04);
+            position: relative;
+            z-index: 2;
+        }
+
+        .theme-panel span {
+            font-size: 13px;
+            color: #8899bb;
+            font-weight: 500;
+        }
+
+        .theme-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.08);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.15);
+            border-color: rgba(255,255,255,0.3);
+            box-shadow: 0 0 20px rgba(255,255,255,0.1);
+        }
+
+        .theme-btn.active {
+            border-color: #fff;
+            box-shadow: 0 0 25px rgba(255,255,255,0.15);
+        }
+
+        .theme-btn[data-theme="neon"] {
+            background: linear-gradient(135deg, #ff2a6d, #b0135a);
+        }
+        .theme-btn[data-theme="ocean"] {
+            background: linear-gradient(135deg, #00b4d8, #0077b6);
+        }
+        .theme-btn[data-theme="forest"] {
+            background: linear-gradient(135deg, #2d6a4f, #40916c);
+        }
+        .theme-btn[data-theme="sunset"] {
+            background: linear-gradient(135deg, #f77f00, #d62828);
+        }
+        .theme-btn[data-theme="mono"] {
+            background: linear-gradient(135deg, #6c757d, #343a40);
+        }
+
+        /* ===== СЕТКА ЧИТОВ ===== */
+        .cheats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin: 28px 0 36px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cheat-card {
+            background: rgba(22, 22, 40, 0.55);
+            border-radius: 28px;
+            padding: 22px 16px 18px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            backdrop-filter: blur(4px);
+            animation: cardFade 0.7s both;
+            animation-delay: calc(0.1s * var(--i, 0));
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            cursor: default;
+        }
+
+        .cheat-card:nth-child(1) { --i: 1; }
+        .cheat-card:nth-child(2) { --i: 2; }
+        .cheat-card:nth-child(3) { --i: 3; }
+        .cheat-card:nth-child(4) { --i: 4; }
+        .cheat-card:nth-child(5) { --i: 5; }
+        .cheat-card:nth-child(6) { --i: 6; }
+
+        @keyframes cardFade {
+            0% { opacity: 0; transform: translateY(20px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .cheat-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(255, 42, 109, 0.5);
+            box-shadow: 0 20px 50px rgba(255, 42, 109, 0.2), inset 0 0 25px rgba(255, 42, 109, 0.03);
+            background: rgba(30, 30, 55, 0.8);
+        }
+
+        .cheat-icon {
+            font-size: 34px;
+            margin-bottom: 8px;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .cheat-card:hover .cheat-icon {
+            transform: scale(1.15) rotate(-6deg);
+        }
+
+        .cheat-name {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, #f0f0ff, #c8d0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cheat-desc {
+            font-size: 13px;
+            color: #99aabb;
+            line-height: 1.5;
+            transition: color 0.3s;
+        }
+
+        /* ===== КНОПКА СКАЧИВАНИЯ ===== */
+        .download-section {
+            text-align: center;
+            margin: 10px 0 18px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            background: linear-gradient(135deg, #ff2a6d, #b0135a);
+            color: #fff;
+            border: none;
+            padding: 20px 56px;
+            border-radius: 80px;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 10px 40px rgba(255, 42, 109, 0.4), 0 0 30px rgba(255, 42, 109, 0.1);
+            text-decoration: none;
+            animation: btnPulse 2.5s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-btn::after {
+            content: '';
+            position: absolute;
+            top: -60%;
+            left: -60%;
+            width: 220%;
+            height: 220%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.08), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .download-btn:hover::after {
+            opacity: 1;
+        }
+
+        @keyframes btnPulse {
+            0%, 100% { box-shadow: 0 10px 40px rgba(255, 42, 109, 0.4), 0 0 30px rgba(255, 42, 109, 0.1); }
+            50% { box-shadow: 0 10px 60px rgba(255, 42, 109, 0.6), 0 0 50px rgba(255, 42, 109, 0.2); }
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 20px 70px rgba(255, 42, 109, 0.6), 0 0 50px rgba(255, 42, 109, 0.2);
+        }
+
+        .download-btn:active {
+            transform: scale(0.96);
+        }
+
+        .download-icon {
+            font-size: 28px;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.3));
+        }
+
+        /* ===== ПАРОЛЬ ===== */
+        .password-hint {
+            margin-top: 14px;
+            font-size: 15px;
+            color: #88aacc;
+            background: rgba(255, 42, 109, 0.04);
+            padding: 8px 20px;
+            border-radius: 30px;
+            display: inline-block;
+            border: 1px dashed rgba(255, 42, 109, 0.15);
+            backdrop-filter: blur(4px);
+            transition: color 0.3s, background 0.3s, border-color 0.3s;
+        }
+
+        .password-hint strong {
+            color: #ff6b9d;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        /* ===== СТАТУС ===== */
+        .download-status {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #88aacc;
+            min-height: 24px;
+            transition: all 0.3s ease;
+        }
+
+        /* ===== ИНФО-БЛОК ===== */
+        .info-block {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 16px 30px;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            z-index: 2;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: #8899bb;
+            transition: color 0.3s;
+        }
+
+        .info-item strong {
+            font-weight: 700;
+            color: #eef;
+            transition: color 0.3s;
+        }
+
+        .info-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            display: inline-block;
+            background: #00ff88;
+            box-shadow: 0 0 12px rgba(0, 255, 136, 0.5);
+            animation: dotPulse 1.8s ease-in-out infinite;
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.6); }
+        }
+
+        /* ===== ФУТЕР С РАЗРАБОТЧИКОМ ===== */
+        .footer {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 14px;
+            color: #8899bb;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s, border-color 0.3s;
+        }
+
+        .footer a {
+            color: #ff6b9d;
+            text-decoration: none;
+            transition: color 0.2s, text-shadow 0.2s;
+        }
+
+        .footer a:hover {
+            color: #ff2a6d;
+            text-shadow: 0 0 20px rgba(255, 42, 109, 0.3);
+        }
+
+        .developer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            background: rgba(255, 42, 109, 0.04);
+            padding: 6px 18px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 42, 109, 0.06);
+            backdrop-filter: blur(4px);
+            transition: all 0.3s ease;
+        }
+
+        .developer:hover {
+            background: rgba(255, 42, 109, 0.08);
+            border-color: rgba(255, 42, 109, 0.15);
+        }
+
+        .developer-icon {
+            font-size: 20px;
+            filter: drop-shadow(0 0 6px rgba(255, 42, 109, 0.3));
+        }
+
+        .developer a {
+            font-weight: 700;
+            color: #ff6b9d;
+            transition: color 0.2s;
+        }
+
+        .developer a:hover {
+            color: #ff2a6d;
+            text-shadow: 0 0 20px rgba(255, 42, 109, 0.3);
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 750px) {
+            .glass {
+                padding: 28px 22px;
+                border-radius: 32px;
+                max-height: 95vh;
+            }
+            .logo-text {
+                font-size: 26px;
+            }
+            .cheats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+            .download-btn {
+                padding: 16px 32px;
+                font-size: 18px;
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .developer {
+                font-size: 13px;
+                padding: 4px 14px;
+            }
+            .theme-panel {
+                padding: 8px 12px;
+                gap: 10px;
+            }
+            .theme-btn {
+                width: 28px;
+                height: 28px;
+            }
+            .warning-banner {
+                padding: 16px 20px;
+            }
+        }
+
+        @media (max-width: 460px) {
+            .cheats-grid {
+                grid-template-columns: 1fr;
+            }
+            .glass {
+                padding: 20px 14px;
+            }
+            .download-btn {
+                padding: 14px 24px;
+                font-size: 16px;
+                gap: 10px;
+            }
+            .info-block {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .password-hint {
+                font-size: 13px;
+                padding: 6px 14px;
+            }
+            .warning-banner h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass" id="mainContainer">
+
+        <!-- ===== ГЛАВНОЕ ПРЕДУПРЕЖДЕНИЕ ===== -->
+        <div class="warning-banner">
+            <h1>
+                ⚠️ ПЕРЕД УСТАНОВКОЙ НУЖНО <span class="highlight">ОТКЛЮЧИТЬ АНТИВИРУС</span> ⚠️
+            </h1>
+            <div class="sub-warning">
+                Иначе он удалит ваши файлы! 🛡️❌
+            </div>
+        </div>
+
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">Expensive</span>
+            </div>
+            <span class="version-badge">🔥 v2.3 PRO</span>
+        </div>
+
+        <div class="subhead">
+            🎮 <strong>Minecraft Hacked Client</strong> — максимальный контроль, минимальный риск
+        </div>
+
+        <!-- ===== ПАНЕЛЬ ТЕМ ===== -->
+        <div class="theme-panel">
+            <span>🎨 Тема:</span>
+            <button class="theme-btn active" data-theme="neon" title="Неон"></button>
+            <button class="theme-btn" data-theme="ocean" title="Океан"></button>
+            <button class="theme-btn" data-theme="forest" title="Лес"></button>
+            <button class="theme-btn" data-theme="sunset" title="Закат"></button>
+            <button class="theme-btn" data-theme="mono" title="Монохром"></button>
+        </div>
+
+        <!-- ===== СЕТКА ЧИТОВ ===== -->
+        <div class="cheats-grid">
+            <div class="cheat-card">
+                <span class="cheat-icon">👁️</span>
+                <div class="cheat-name">X-Ray Pro</div>
+                <div class="cheat-desc">Видит алмазы сквозь камень</div>
+            </div>
+            <div class="cheat-card">
+                <span class="cheat-icon">🎯</span>
+                <div class="cheat-name">Aimbot</div>
+                <div class="cheat-desc">Авто-прицел на мобов</div>
+            </div>
+            <div class="cheat-card">
+                <span class="cheat-icon">💨</span>
+                <div class="cheat-name">Speed Hack</div>
+                <div class="cheat-desc">Скорость как у гепарда</div>
+            </div>
+            <div class="cheat-card">
+                <span class="cheat-icon">🛡️</span>
+                <div class="cheat-name">Kill Aura</div>
+                <div class="cheat-desc">Атака всех в радиусе</div>
+            </div>
+            <div class="cheat-card">
+                <span class="cheat-icon">🧊</span>
+                <div class="cheat-name">Fly Hack</div>
+                <div class="cheat-desc">Полет в выживании</div>
+            </div>
+            <div class="cheat-card">
+                <span class="cheat-icon">🔄</span>
+                <div class="cheat-name">Free Cam</div>
+                <div class="cheat-desc">Камера где угодно</div>
+            </div>
+        </div>
+
+        <!-- ===== КНОПКА СКАЧИВАНИЯ ===== -->
+        <div class="download-section">
+            <a class="download-btn" href="https://dropmefiles.com/tloIh" download target="_blank" id="downloadBtn">
+                <span class="download-icon">⬇️</span>
+                СКАЧАТЬ EXPENSIVE v2.3
+            </a>
+
+            <!-- ПАРОЛЬ -->
+            <div class="password-hint">
+                🔑 Пароль от архива: <strong>123</strong>
+            </div>
+
+            <div class="download-status" id="statusText">⚡ Файл готов к скачиванию</div>
+        </div>
+
+        <!-- ===== ИНФО-БЛОК ===== -->
+        <div class="info-block">
+            <div class="info-item"><span class="info-dot"></span> <strong>Анти-Бан</strong> — обход детекта</div>
+            <div class="info-item">📦 <strong>34.9 МБ</strong> — лёгкий инжект</div>
+            <div class="info-item">🛡️ <strong>Совместимость</strong> 1.8 – 1.21.4</div>
+            <div class="info-item">📅 <strong>Обновлён</strong> сегодня</div>
+        </div>
+
+        <!-- ===== ФУТЕР С РАЗРАБОТЧИКОМ ===== -->
+        <div class="footer">
+            <div class="developer">
+                <span class="developer-icon">👨‍💻</span>
+                <span>Разработчик: </span>
+                <a href="https://t.me/ExpensiveDev2" target="_blank">@ExpensiveDev2</a>
+                <span style="color: #445566;">• Telegram</span>
+            </div>
+            <div style="font-size: 13px; color: #445566; margin-top: 4px;">
+                ⚠️ Только для образовательных целей. Используйте на свой риск.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== СКРИПТ ===== -->
+    <script>
+        (function() {
+            // ---------- ЗВУК ----------
+            let audioCtx = null;
+            let isSoundPlaying = false;
+            let soundTimeout = null;
+
+            function playRelaxSound() {
+                try {
+                    if (!audioCtx) {
+                        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    }
+
+                    if (isSoundPlaying) return;
+
+                    const frequencies = [220, 330, 440, 550, 660, 770, 880];
+                    const duration = 0.6;
+                    const startTime = audioCtx.currentTime;
+
+                    frequencies.forEach((freq, index) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+
+                        osc.type = 'sine';
+                        osc.frequency.value = freq;
+                        osc.detune.value = (Math.random() - 0.5) * 10;
+
+                        const volume = 0.015 + (index / frequencies.length) * 0.01;
+                        gain.gain.value = volume;
+                        gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+
+                        osc.start(startTime);
+                        osc.stop(startTime + duration);
+                    });
+
+                    // Белый шум для эффекта волн
+                    const bufferSize = audioCtx.sampleRate * 0.3;
+                    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                    const data = buffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        data[i] = (Math.random() * 2 - 1) * 0.015;
+                    }
+
+                    const noise = audioCtx.createBufferSource();
+                    noise.buffer = buffer;
+                    const noiseGain = audioCtx.createGain();
+                    noiseGain.gain.value = 0.08;
+                    noiseGain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.3);
+
+                    noise.connect(noiseGain);
+                    noiseGain.connect(audioCtx.destination);
+                    noise.start(startTime);
+                    noise.stop(startTime + 0.3);
+
+                    isSoundPlaying = true;
+
+                    clearTimeout(soundTimeout);
+                    soundTimeout = setTimeout(() => {
+                        isSoundPlaying = false;
+                    }, duration * 1000 + 100);
+
+                } catch (e) {
+                    // Игнорируем ошибки звука
+                }
+            }
+
+            // ---------- НАВЕШИВАНИЕ ЗВУКА ----------
+            const interactiveElements = document.querySelectorAll('.download-btn, .theme-btn, .cheat-card, .developer a, .warning-banner');
+
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseenter', playRelaxSound);
+                el.addEventListener('touchstart', function(e) {
+                    playRelaxSound();
+                }, { passive: true });
+            });
+
+            // ---------- СМЕНА ТЕМЫ ----------
+            const themeButtons = document.querySelectorAll('.theme-btn');
+            const glass = document.getElementById('mainContainer');
+            const body = document.body;
+            const subhead = document.querySelector('.subhead');
+            const versionBadge = document.querySelector('.version-badge');
+            const passwordHint = document.querySelector('.password-hint');
+            const passwordStrong = document.querySelector('.password-hint strong');
+            const cheatDescs = document.querySelectorAll('.cheat-desc');
+            const infoItems = document.querySelectorAll('.info-item');
+            const infoDots = document.querySelectorAll('.info-dot');
+            const footer = document.querySelector('.footer');
+            const downloadBtn = document.querySelector('.download-btn');
+            const statusText = document.getElementById('statusText');
+            const warningBanner = document.querySelector('.warning-banner');
+            const warningTitle = document.querySelector('.warning-banner h1');
+            const warningHighlight = document.querySelector('.warning-banner .highlight');
+
+            const themes = {
+                neon: {
+                    primary: '#ff2a6d',
+                    secondary: '#b0135a',
+                    accent: '#05d9e8',
+                    bg: '#08080e',
+                    cardBg: 'rgba(22,22,40,0.55)',
+                    text: '#99aabb',
+                    border: 'rgba(255,42,109,0.12)',
+                    glow: 'rgba(255,42,109,0.05)',
+                    dot: '#00ff88',
+                    warningBorder: 'rgba(255,0,0,0.25)',
+                    warningBg: 'rgba(255,0,0,0.08)',
+                    warningText: '#ff2a6d',
+                    warningHighlight: '#ff6b9d'
+                },
+                ocean: {
+                    primary: '#00b4d8',
+                    secondary: '#0077b6',
+                    accent: '#90e0ef',
+                    bg: '#0a1628',
+                    cardBg: 'rgba(10,30,50,0.55)',
+                    text: '#a0c4d8',
+                    border: 'rgba(0,180,216,0.12)',
+                    glow: 'rgba(0,180,216,0.05)',
+                    dot: '#00b4d8',
+                    warningBorder: 'rgba(0,150,200,0.25)',
+                    warningBg: 'rgba(0,150,200,0.08)',
+                    warningText: '#00b4d8',
+                    warningHighlight: '#90e0ef'
+                },
+                forest: {
+                    primary: '#2d6a4f',
+                    secondary: '#40916c',
+                    accent: '#95d5b2',
+                    bg: '#0a1a12',
+                    cardBg: 'rgba(20,45,35,0.55)',
+                    text: '#8ab89a',
+                    border: 'rgba(45,106,79,0.12)',
+                    glow: 'rgba(45,106,79,0.05)',
+                    dot: '#2d6a4f',
+                    warningBorder: 'rgba(45,106,79,0.25)',
+                    warningBg: 'rgba(45,106,79,0.08)',
+                    warningText: '#2d6a4f',
+                    warningHighlight: '#95d5b2'
+                },
+                sunset: {
+                    primary: '#f77f00',
+                    secondary: '#d62828',
+                    accent: '#fcbf49',
+                    bg: '#1a0a0a',
+                    cardBg: '
